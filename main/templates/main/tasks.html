@@ -1,0 +1,47 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'tasks' %}" class="active">Tasks</a></li>
+        <li><a href="{% url 'players' %}">Players</a></li>
+        <li><a href="{% url 'regions' %}">Regions</a></li>
+        <li><a href="{% url 'add_task' %}">Add Task</a></li>
+        <li><a href="{% url 'add_player' %}">Add Player</a></li>
+        <li><a href="{% url 'add_region' %}">Add Region</a></li>
+    </ul>
+</nav>
+
+<div class="main">
+    <h1>Django Games!</h1>
+    <p>Browse games here!</p>
+</div>
+
+<main class="container">
+    <h1 class="page-title">Tasks</h1>
+
+    <!-- The Product Grid Container -->
+    <section class="product-grid">
+        {% for game in games %}
+        <article class="product-card">
+            <div class="product-info">
+                <h1 class="item-title">Name: {{ game.name }}</h1>
+                <p class="item-description">Status: {{ game.status }}</p>
+                <p class="item-description">Reward: {{ game.reward }}</p>
+                <p class="item-description">Min player level: {{ game.min_player_lvl }}</p>
+                <p class="item-description">Region: {{ game.region_id }}</p>
+                <p class="item-description">Player: {{ game.player_id }}</p>
+                <a href="{% url 'task_details' id=game.id %}" class="add-to-cart-btn">
+                    Details
+                </a>
+            </div>
+        </article>
+        {% empty %}
+        <div>
+            <h2>No tasks yet</h2>
+        </div>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

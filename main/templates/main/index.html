@@ -1,0 +1,32 @@
+{% extends 'main/base.html' %}
+
+
+{% block content %}
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}" class="active">Home</a></li>
+        <li><a href="{% url 'tasks' %}">Tasks</a></li>
+        <li><a href="{% url 'players' %}">Players</a></li>
+        <li><a href="{% url 'regions' %}">Regions</a></li>
+        <li><a href="{% url 'add_task' %}">Add Task</a></li>
+        <li><a href="{% url 'add_player' %}">Add Player</a></li>
+        <li><a href="{% url 'add_region' %}">Add Region</a></li>
+    </ul>
+</nav>
+
+<div class="main">
+    <h1>Django Games!</h1>
+    <p>This is the home page!</p>
+</div>
+
+<div class="content">
+    <h1>Welcome</h1>
+    <h1>to</h1>
+    <h1>Django</h1>
+    <h1>Guilds</h1>
+</div>
+
+<div class="main_action">
+    <a href="{% url 'tasks' %}">Go To Tasks</a>
+</div>
+{% endblock %}

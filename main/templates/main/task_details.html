@@ -1,0 +1,44 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'tasks' %}" class="active">Tasks</a></li>
+        <li><a href="{% url 'players' %}">Players</a></li>
+        <li><a href="{% url 'regions' %}">Regions</a></li>
+        <li><a href="{% url 'add_task' %}">Add Task</a></li>
+        <li><a href="{% url 'add_player' %}">Add Player</a></li>
+        <li><a href="{% url 'add_region' %}">Add Region</a></li>
+    </ul>
+</nav>
+
+<div class="main">
+    <h1>Django Games!</h1>
+    <p>Browse games here!</p>
+</div>
+
+<main class="container">
+    <h1 class="page-title">Game Details</h1>
+
+    <main class="game-details-container">
+        <section class="item-details-side">
+            <h1 class="item-title">Name: {{ game.name }}</h1>
+            <p class="item-description">Status: {{ game.status }}</p>
+            <p class="item-description">Reward: {{ game.reward }}</p>
+            <p class="item-description">Min player level: {{ game.min_player_lvl }}</p>
+            <p class="item-description">Region: {{ game.region_id }}</p>
+            <p class="item-description">Player: {{ game.player_id }}</p>
+        </section>
+    </main>
+
+    <div class="main_action">
+        <a href="{% url 'update_task' id=game.id %}">Update Task</a>
+    </div>
+
+    <div class="main_action">
+        <a href="{% url 'delete_task' id=game.id %}">Delete Task</a>
+    </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'tasks' %}">Tasks</a></li>
+        <li><a href="{% url 'players' %}">Players</a></li>
+        <li><a href="{% url 'regions' %}" class="active">Regions</a></li>
+        <li><a href="{% url 'add_task' %}">Add Task</a></li>
+        <li><a href="{% url 'add_player' %}">Add Player</a></li>
+        <li><a href="{% url 'add_region' %}">Add Region</a></li>
+    </ul>
+</nav>
+
+<div class="main">
+    <h1>Django Games!</h1>
+    <p>Browse games here!</p>
+</div>
+
+<main class="container">
+    <h1 class="page-title">Region Details</h1>
+
+    <main class="game-details-container">
+        <section class="item-details-side">
+            <h1 class="item-title">{{ game.name }}</h1>
+        </section>
+    </main>
+
+    <div class="main_action">
+        <a href="{% url 'update_region' id=game.id %}">Update Region</a>
+    </div>
+
+    <div class="main_action">
+        <a href="{% url 'delete_region' id=game.id %}">Delete Region</a>
+    </div>
+
+</main>
+{% endblock %}
