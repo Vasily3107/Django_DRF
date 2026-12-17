@@ -3,12 +3,26 @@ from django.core.validators import MinValueValidator
 from django.utils.translation import gettext_lazy as enum_text
 
 
+class UserModel(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    password = models.CharField(max_length=100)
+    def __str__(self):
+        return f'{self.name}'
+    def __repr__(self):
+        return self.__str__()
+class LogInUserModel(models.Model):
+    name = models.CharField(max_length=100)
+    password = models.CharField(max_length=100)
+
+
 class PlayerModel(models.Model):
     name = models.CharField(max_length=100)
     level = models.IntegerField(default=0, validators=[MinValueValidator(0)])
 
+    user_id = models.ForeignKey(UserModel, on_delete=models.CASCADE, null=True, default=None)
+
     def __str__(self):
-        return f'{self.name} ({self.level} lvl)'
+        return f'{self.name} ({self.level} lvl) [used_id={self.user_id}]'
     def __repr__(self):
         return self.__str__()
 

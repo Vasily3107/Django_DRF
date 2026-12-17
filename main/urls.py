@@ -6,7 +6,12 @@ from main import views
 urlpatterns = [
     path('', views.home, name='home'),
 
+    path('register/', views.register, name='register'),
+    path('login/', views.login, name='login'),
+    path('log_out/', views.log_out, name='log_out'),
+
     path('players/', views.players, name='players'),
+    path('my_players/', views.my_players, name='my_players'),
     path('players/<int:id>/', views.player_details, name='player_details'),
     path('players/add_player/', views.add_player, name='add_player'),
     path('players/update_player/<int:id>/', views.update_player, name='update_player'),

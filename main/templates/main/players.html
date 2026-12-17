@@ -4,22 +4,54 @@
 <nav class="navbar">
     <ul class="nav-links">
         <li><a href="{% url 'home' %}">Home</a></li>
+
         <li><a href="{% url 'tasks' %}">Tasks</a></li>
+        {% if not my_players %}
         <li><a href="{% url 'players' %}" class="active">Players</a></li>
+        {% else %}
+        <li><a href="{% url 'players' %}">Players</a></li>
+        {% endif %}
+        {% if name %}
+        {% if my_players %}
+        <li><a href="{% url 'my_players' %}" class="active">My Players</a></li>
+        {% else %}
+        <li><a href="{% url 'my_players' %}">My Players</a></li>
+        {% endif %}
+        {% endif %}
         <li><a href="{% url 'regions' %}">Regions</a></li>
+
+        {% if name %}
         <li><a href="{% url 'add_task' %}">Add Task</a></li>
         <li><a href="{% url 'add_player' %}">Add Player</a></li>
         <li><a href="{% url 'add_region' %}">Add Region</a></li>
+        <li><a href="{% url 'log_out' %}">Log Out</a></li>
+        {% endif %}
+
+        {% if not name %}
+        <li><a href="{% url 'register' %}">Register</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+        {% endif %}
     </ul>
 </nav>
 
 <div class="main">
-    <h1>Django Games!</h1>
-    <p>Browse games here!</p>
+    <div>
+        <h1>Django Games!</h1>
+        <p>This is the players page!</p>
+    </div>
+    {% if name %}
+    <h1 class="name">{{name}}</h1>
+    {% else %}
+    <h1 class="name">Guest</h1>
+    {% endif %}
 </div>
 
 <main class="container">
+    {% if my_players %}
+    <h1 class="page-title">MY PLAYERS</h1>
+    {% else %}
     <h1 class="page-title">PLAYERS</h1>
+    {% endif %}
 
     <!-- The Product Grid Container -->
     <section class="product-grid">

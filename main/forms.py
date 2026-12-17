@@ -1,6 +1,22 @@
 from django import forms
 
-from main.models import PlayerModel, RegionModel, TaskModel
+from main.models import UserModel, LogInUserModel, PlayerModel, RegionModel, TaskModel
+
+class UserForm(forms.ModelForm):
+	class Meta:
+		model = UserModel
+		fields = [
+			'name',
+            'password',
+			]
+
+class LoginForm(forms.ModelForm):
+	class Meta:
+		model = LogInUserModel
+		fields = [
+			'name',
+            'password',
+			]
 
 class PlayerForm(forms.ModelForm):
 	class Meta:

@@ -1,5 +1,10 @@
 from rest_framework import serializers
-from main.models import PlayerModel, RegionModel, TaskModel
+from main.models import UserModel, PlayerModel, RegionModel, TaskModel
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserModel
+        fields = ('id', 'name')
 
 
 class PlayerSerializer(serializers.ModelSerializer):
